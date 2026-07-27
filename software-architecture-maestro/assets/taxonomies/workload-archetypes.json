@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "values": [
+    "transactional_crud",
+    "workflow_centric",
+    "real_time",
+    "stream_processing",
+    "batch_processing",
+    "content_platform",
+    "marketplace",
+    "multi_tenant_saas",
+    "internal_operations",
+    "financial_ledger",
+    "analytics_platform",
+    "search",
+    "notification",
+    "collaboration",
+    "iot",
+    "ai_native",
+    "offline_first",
+    "integration_platform"
+  ]
+}

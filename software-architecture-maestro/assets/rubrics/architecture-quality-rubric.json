@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "ratings": [
+    "critical",
+    "weak",
+    "acceptable",
+    "strong",
+    "excellent"
+  ],
+  "dimensions": [
+    "business_alignment",
+    "evidence_quality",
+    "driver_traceability",
+    "workload_classification",
+    "delivery_modality_fit",
+    "boundary_quality",
+    "sociotechnical_ownership",
+    "data_governance",
+    "integration_consistency",
+    "capacity_performance",
+    "reliability_recovery",
+    "security_privacy",
+    "observability_operability",
+    "economics_lifecycle",
+    "migration_reversibility",
+    "fitness_functions",
+    "companion_delegation",
+    "implementation_readiness",
+    "decision_traceability",
+    "decision_usefulness"
+  ]
+}

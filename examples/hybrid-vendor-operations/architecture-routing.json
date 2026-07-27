@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture-routing",
+  "deliverable_mode": "full_architecture_package",
+  "workload_archetypes": [
+    "workflow_centric",
+    "internal_operations",
+    "integration_platform"
+  ],
+  "lifecycle_stage": "modernization",
+  "primary_role": "solution architect",
+  "supporting_roles": [
+    "integration architect",
+    "low-code architect",
+    "data architect",
+    "security architect"
+  ],
+  "decision_owner": {
+    "role": "Operations platform owner",
+    "name": ""
+  },
+  "required_references": [
+    "references/delivery-modality.md",
+    "references/hybrid-composable-saas.md",
+    "references/companion-skills.md",
+    "references/integration-event-driven.md",
+    "references/low-code-no-code-architecture.md"
+  ],
+  "required_artifacts": [
+    "architecture-intake.json",
+    "architecture-diagnosis.json",
+    "architecture-drivers.json",
+    "delivery-modality-assessment.json",
+    "system-architecture.json",
+    "architecture-decision.json",
+    "architecture-scenario-test.json",
+    "companion-skill-plan.json",
+    "implementation-architecture.json",
+    "architecture-quality-review.json"
+  ],
+  "quality_gates": [
+    "Single system of record",
+    "Idempotent task creation",
+    "Recoverable workflow",
+    "No personal credentials",
+    "Explicit exit paths"
+  ]
+}

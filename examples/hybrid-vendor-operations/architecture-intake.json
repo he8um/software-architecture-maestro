@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture-intake",
+  "decision": "Design a maintainable vendor onboarding and review system across operational records, work execution, and orchestration.",
+  "scope": "Vendor intake, validation, review tasks, approval, status synchronization, audit, and reporting.",
+  "business_objectives": [
+    "Reduce manual coordination",
+    "Preserve authoritative vendor state",
+    "Make approvals auditable",
+    "Allow incremental replacement of platforms"
+  ],
+  "critical_journeys": [
+    "Submit vendor request",
+    "Validate mandatory data",
+    "Review risk and contract",
+    "Approve or reject",
+    "Synchronize outcome"
+  ],
+  "current_state": "Spreadsheet records, manual messages, duplicate task entry, and no reliable recovery path.",
+  "target_horizon": "Initial production release within one quarter; architecture reviewed annually or on material platform change.",
+  "workload_evidence": [
+    {
+      "metric": "monthly vendor requests",
+      "value": 250,
+      "status": "provided"
+    },
+    {
+      "metric": "peak concurrent reviewers",
+      "value": 20,
+      "status": "assumed"
+    },
+    {
+      "metric": "required availability",
+      "value": "business hours with recoverable after-hours automation",
+      "status": "provided"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-001",
+      "classification": "verified_fact",
+      "statement": "Vendor records require a single authoritative status.",
+      "source": "stakeholder workshop",
+      "freshness": "current",
+      "decision_relevance": "Drives system-of-record selection."
+    },
+    {
+      "id": "E-002",
+      "classification": "observation",
+      "statement": "Review tasks and records diverge after manual updates.",
+      "source": "process audit",
+      "freshness": "current",
+      "decision_relevance": "Drives one-way ownership and reconciliation."
+    },
+    {
+      "id": "E-003",
+      "classification": "supplied_constraint",
+      "statement": "Airtable, ClickUp, and n8n are already approved for internal operations.",
+      "source": "technology policy",
+      "freshness": "current",
+      "decision_relevance": "Constrains first transition architecture."
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A-001",
+      "statement": "The monthly request volume will remain below 1000 for the first year.",
+      "impact": "Affects platform capacity and whether a custom intake service is required.",
+      "confidence": "medium",
+      "validation_method": "Review six months of intake history and growth plan.",
+      "owner": "Operations lead",
+      "revisit_trigger": "Forecast exceeds 1000 requests per month."
+    }
+  ],
+  "unknowns": [
+    "Exact attachment retention requirement",
+    "Whether external vendors require direct portal access"
+  ],
+  "contradictions": [
+    "Fast delivery is requested while external portal requirements remain unresolved."
+  ]
+}

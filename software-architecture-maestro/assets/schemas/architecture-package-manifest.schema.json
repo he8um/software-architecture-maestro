@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Architecture Package Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_type": {
+      "const": "architecture-package-manifest"
+    },
+    "package_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "artifact_type",
+          "required"
+        ]
+      }
+    },
+    "readiness_level": {
+      "enum": [
+        "not_ready",
+        "diagnosis_ready",
+        "option_ready",
+        "decision_ready",
+        "architecture_approved",
+        "implementation_ready",
+        "migration_ready",
+        "production_ready"
+      ]
+    },
+    "critical_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "package_name",
+    "decision",
+    "artifacts",
+    "readiness_level",
+    "critical_gaps",
+    "generated_at"
+  ]
+}

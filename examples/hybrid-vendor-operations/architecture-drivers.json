@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture-drivers",
+  "business_drivers": [
+    "Deliver quickly using approved tools",
+    "Reduce manual reconciliation",
+    "Preserve future replacement options"
+  ],
+  "constraints": [
+    {
+      "id": "K-001",
+      "statement": "Use approved Airtable, ClickUp, and n8n platforms for the transition architecture.",
+      "type": "hard",
+      "source": "technology policy"
+    },
+    {
+      "id": "K-002",
+      "statement": "Do not expose internal tools directly to external vendors before portal requirements are resolved.",
+      "type": "hard",
+      "source": "security review"
+    },
+    {
+      "id": "K-003",
+      "statement": "Prefer configurable tools for operational interfaces.",
+      "type": "preference",
+      "source": "delivery team"
+    }
+  ],
+  "quality_attribute_scenarios": [
+    {
+      "id": "QA-001",
+      "attribute": "reliability",
+      "source": "n8n retry",
+      "stimulus": "The same approved record event is delivered twice.",
+      "environment": "normal production operation",
+      "artifact": "task creation flow",
+      "response": "The system returns the existing ClickUp task and does not create a duplicate.",
+      "response_measure": "Zero duplicate tasks for the same vendor review version.",
+      "priority": "critical"
+    },
+    {
+      "id": "QA-002",
+      "attribute": "recoverability",
+      "source": "external dependency",
+      "stimulus": "ClickUp API is unavailable for 30 minutes.",
+      "environment": "production outage",
+      "artifact": "review task orchestration",
+      "response": "The event remains durably pending, retries with bounded backoff, and becomes visible for manual replay.",
+      "response_measure": "No approved vendor request is lost; recovery completes within 60 minutes after dependency restoration.",
+      "priority": "critical"
+    },
+    {
+      "id": "QA-003",
+      "attribute": "auditability",
+      "source": "auditor",
+      "stimulus": "A reviewer asks why a vendor status changed.",
+      "environment": "normal operation",
+      "artifact": "vendor decision history",
+      "response": "The system exposes actor, timestamp, decision version, task, workflow execution, and source record.",
+      "response_measure": "Trace completed in under 10 minutes without database access.",
+      "priority": "high"
+    }
+  ],
+  "ranked_tradeoffs": [
+    "Delivery speed versus platform dependency",
+    "Operational simplicity versus cross-system consistency",
+    "Configuration flexibility versus testability"
+  ]
+}

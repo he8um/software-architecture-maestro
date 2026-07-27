@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "implementation-architecture",
+  "components": [
+    {
+      "component_id": "airtable-records",
+      "responsibilities": [
+        "Store authoritative vendor and decision state",
+        "Expose governed operational interfaces"
+      ],
+      "interfaces": [
+        "IF-001",
+        "IF-005"
+      ],
+      "data": [
+        "vendor profile",
+        "decision history"
+      ],
+      "configuration": [
+        "environment-specific base IDs",
+        "status dictionary"
+      ],
+      "security_controls": [
+        "role-based access",
+        "service account integration"
+      ],
+      "telemetry": [
+        "record change audit",
+        "automation errors"
+      ],
+      "acceptance_criteria": [
+        "One authoritative status per review version",
+        "Export procedure tested"
+      ]
+    },
+    {
+      "component_id": "n8n-orchestrator",
+      "responsibilities": [
+        "Orchestrate review flow",
+        "Enforce idempotency",
+        "Reconcile outcomes"
+      ],
+      "interfaces": [
+        "IF-001",
+        "IF-002",
+        "IF-003",
+        "IF-004",
+        "IF-005"
+      ],
+      "data": [
+        "workflow checkpoint",
+        "idempotency key"
+      ],
+      "configuration": [
+        "credential references",
+        "retry policy",
+        "environment URLs"
+      ],
+      "security_controls": [
+        "service accounts",
+        "least privilege",
+        "no secrets in workflow exports"
+      ],
+      "telemetry": [
+        "execution status",
+        "retry count",
+        "queue age",
+        "correlation ID"
+      ],
+      "acceptance_criteria": [
+        "Duplicate webhook produces one task",
+        "Outage replay preserves data"
+      ]
+    },
+    {
+      "component_id": "policy-service",
+      "responsibilities": [
+        "Evaluate versioned validation and risk rules"
+      ],
+      "interfaces": [
+        "IF-002"
+      ],
+      "data": [
+        "policy versions",
+        "evaluation result"
+      ],
+      "configuration": [
+        "active policy version"
+      ],
+      "security_controls": [
+        "authenticated service access",
+        "input validation",
+        "audit log"
+      ],
+      "telemetry": [
+        "latency",
+        "error rate",
+        "policy version"
+      ],
+      "acceptance_criteria": [
+        "Rule fixtures pass",
+        "Every response identifies policy version"
+      ]
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "WP-001",
+      "name": "Define canonical data and identifiers",
+      "dependencies": [],
+      "owner": "Vendor operations and Data architect",
+      "deliverables": [
+        "field dictionary",
+        "identifier policy",
+        "status model"
+      ],
+      "tests": [
+        "duplicate identity fixtures",
+        "status transition tests"
+      ],
+      "rollback": "Retain current process until mappings are approved.",
+      "definition_of_done": [
+        "Owners approve canonical fields",
+        "Migration mapping documented"
+      ]
+    },
+    {
+      "id": "WP-002",
+      "name": "Implement policy service",
+      "dependencies": [
+        "WP-001"
+      ],
+      "owner": "Domain engineering",
+      "deliverables": [
+        "versioned API",
+        "rule engine",
+        "fixtures"
+      ],
+      "tests": [
+        "unit tests",
+        "contract tests",
+        "security tests"
+      ],
+      "rollback": "Disable policy call and route to manual review.",
+      "definition_of_done": [
+        "API contract validated",
+        "Audit and metrics available"
+      ]
+    },
+    {
+      "id": "WP-003",
+      "name": "Implement governed orchestration",
+      "dependencies": [
+        "WP-001",
+        "WP-002"
+      ],
+      "owner": "Automation engineering",
+      "deliverables": [
+        "workflow specification",
+        "idempotency store",
+        "error workflow",
+        "reconciliation job"
+      ],
+      "tests": [
+        "duplicate event",
+        "dependency outage",
+        "manual replay"
+      ],
+      "rollback": "Disable webhook and revert to manual task creation.",
+      "definition_of_done": [
+        "Companion n8n validation passes",
+        "Recovery test passes"
+      ]
+    },
+    {
+      "id": "WP-004",
+      "name": "Configure work and record platforms",
+      "dependencies": [
+        "WP-001"
+      ],
+      "owner": "Operations platform team",
+      "deliverables": [
+        "Airtable base",
+        "ClickUp workspace",
+        "permissions",
+        "views"
+      ],
+      "tests": [
+        "permission matrix",
+        "status lifecycle",
+        "export test"
+      ],
+      "rollback": "Retain prior spreadsheet and task process during parallel run.",
+      "definition_of_done": [
+        "Companion Skill blueprints validated",
+        "Owners trained"
+      ]
+    }
+  ],
+  "fitness_functions": [
+    {
+      "id": "FF-001",
+      "driver": "Reliability",
+      "scope": "Task creation",
+      "method": "Automated integration test sends duplicate event twice.",
+      "threshold": "Exactly one ClickUp task per vendor review version.",
+      "cadence": "Every release",
+      "owner": "Automation engineering",
+      "failure_action": "Block release."
+    },
+    {
+      "id": "FF-002",
+      "driver": "Security",
+      "scope": "Production workflows",
+      "method": "Static export scan for embedded secrets and personal credentials.",
+      "threshold": "Zero embedded secrets or personal credential references.",
+      "cadence": "Every release",
+      "owner": "Security and Automation engineering",
+      "failure_action": "Block release and rotate exposed credential if needed."
+    },
+    {
+      "id": "FF-003",
+      "driver": "Recoverability",
+      "scope": "Cross-system flow",
+      "method": "Dependency outage and replay test.",
+      "threshold": "No lost vendor events and recovery within 60 minutes.",
+      "cadence": "Quarterly and before major platform upgrade",
+      "owner": "Automation engineering",
+      "failure_action": "Suspend automated rollout."
+    }
+  ],
+  "rollout_plan": [
+    "Build and test in isolated environments",
+    "Migrate a small vendor cohort",
+    "Run two-week parallel reconciliation",
+    "Expand after quality gates pass"
+  ],
+  "rollback_plan": [
+    "Disable intake webhook",
+    "Continue authoritative records without task sync",
+    "Route approvals to manual process",
+    "Reconcile pending events before re-enable"
+  ]
+}

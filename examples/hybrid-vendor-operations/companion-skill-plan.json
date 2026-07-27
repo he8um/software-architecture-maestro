@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "companion-skill-plan",
+  "companions": [
+    {
+      "skill": "airtable-skills",
+      "repository": "he8um/airtable-skills",
+      "archive_path": "dist/skill.zip",
+      "reason": "Airtable is selected for operational records and internal interfaces.",
+      "delegated_scope": [
+        "base schema",
+        "linked records",
+        "views",
+        "interfaces",
+        "forms",
+        "permissions",
+        "automations"
+      ],
+      "requirement": "required_for_tool_specific_readiness",
+      "installation_status": "not_checked",
+      "consent_status": "required",
+      "fallback": "Provide platform-neutral data and interface contracts without claiming a validated Airtable build."
+    },
+    {
+      "skill": "clickup-skills",
+      "repository": "he8um/clickup-skills",
+      "archive_path": "dist/skill.zip",
+      "reason": "ClickUp is selected for review task lifecycle and work visibility.",
+      "delegated_scope": [
+        "workspace hierarchy",
+        "statuses",
+        "custom fields",
+        "views",
+        "dashboards",
+        "permissions",
+        "automations"
+      ],
+      "requirement": "required_for_tool_specific_readiness",
+      "installation_status": "not_checked",
+      "consent_status": "required",
+      "fallback": "Provide task lifecycle and integration contracts without claiming a validated ClickUp workspace."
+    },
+    {
+      "skill": "n8n-skills",
+      "repository": "he8um/n8n-skills",
+      "archive_path": "dist/skill.zip",
+      "reason": "n8n is selected for cross-system orchestration and recovery flows.",
+      "delegated_scope": [
+        "node specification",
+        "credential placeholders",
+        "retry paths",
+        "error workflow",
+        "import-ready JSON",
+        "test payloads"
+      ],
+      "requirement": "required_for_tool_specific_readiness",
+      "installation_status": "not_checked",
+      "consent_status": "required",
+      "fallback": "Provide platform-neutral workflow architecture without claiming import-ready n8n JSON."
+    }
+  ],
+  "cross_skill_contracts": [
+    "All companions use the same vendor_id and review_version",
+    "Airtable owns decision state",
+    "ClickUp owns work state",
+    "n8n owns execution checkpoints but not business truth"
+  ]
+}

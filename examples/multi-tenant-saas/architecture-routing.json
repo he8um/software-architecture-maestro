@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture-routing",
+  "deliverable_mode": "system_design",
+  "workload_archetypes": [
+    "multi_tenant_saas",
+    "transactional_crud"
+  ],
+  "lifecycle_stage": "new_product",
+  "primary_role": "application architect",
+  "supporting_roles": [
+    "data architect",
+    "security architect",
+    "reliability architect"
+  ],
+  "decision_owner": {
+    "role": "Product engineering lead",
+    "name": ""
+  },
+  "required_references": [
+    "references/multi-tenancy.md",
+    "references/application-architecture.md",
+    "references/reliability-resilience.md"
+  ],
+  "required_artifacts": [
+    "architecture-intake.json",
+    "architecture-drivers.json",
+    "system-architecture.json",
+    "architecture-decision.json",
+    "architecture-quality-review.json"
+  ],
+  "quality_gates": [
+    "Tenant isolation verified",
+    "System of record explicit",
+    "Recovery tested"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture-diagnosis",
+  "symptoms": [
+    "Duplicate vendor data",
+    "Approval tasks drift from record status",
+    "Automation failures require manual reconstruction"
+  ],
+  "candidate_causes": [
+    {
+      "id": "C-001",
+      "cause": "System-of-record ownership is undefined.",
+      "evidence_ids": [
+        "E-001",
+        "E-002"
+      ],
+      "contradicting_evidence_ids": [],
+      "affected_quality_attributes": [
+        "auditability",
+        "reliability",
+        "maintainability"
+      ],
+      "business_impact": "Incorrect vendor status delays decisions.",
+      "technical_impact": "Bidirectional manual updates create inconsistent state.",
+      "confidence": "high"
+    },
+    {
+      "id": "C-002",
+      "cause": "Cross-system workflow lacks idempotency and reconciliation.",
+      "evidence_ids": [
+        "E-002"
+      ],
+      "contradicting_evidence_ids": [],
+      "affected_quality_attributes": [
+        "reliability",
+        "recoverability",
+        "operability"
+      ],
+      "business_impact": "Review work may be duplicated or lost.",
+      "technical_impact": "Retries can create duplicate tasks and status writes.",
+      "confidence": "medium"
+    }
+  ],
+  "investigation_plan": [
+    "Confirm authoritative fields and owners",
+    "Inspect current n8n execution history",
+    "Measure duplicate task frequency",
+    "Define attachment retention"
+  ],
+  "recommended_next_decision": "Adopt a one-way authority model with Airtable as operational record, ClickUp as work execution, and n8n as orchestrator; keep strategic validation rules behind a typed service boundary.",
+  "readiness": "diagnosis_ready"
+}

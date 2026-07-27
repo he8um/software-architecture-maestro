@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture-package-manifest",
+  "package_name": "hybrid-vendor-operations",
+  "decision": "Design a maintainable vendor onboarding and review system across operational records, work execution, and orchestration.",
+  "artifacts": [
+    {
+      "path": "architecture-intake.json",
+      "artifact_type": "architecture-intake",
+      "required": true
+    },
+    {
+      "path": "architecture-diagnosis.json",
+      "artifact_type": "architecture-diagnosis",
+      "required": true
+    },
+    {
+      "path": "architecture-routing.json",
+      "artifact_type": "architecture-routing",
+      "required": true
+    },
+    {
+      "path": "architecture-drivers.json",
+      "artifact_type": "architecture-drivers",
+      "required": true
+    },
+    {
+      "path": "delivery-modality-assessment.json",
+      "artifact_type": "delivery-modality-assessment",
+      "required": true
+    },
+    {
+      "path": "system-architecture.json",
+      "artifact_type": "system-architecture",
+      "required": true
+    },
+    {
+      "path": "architecture-decision.json",
+      "artifact_type": "architecture-decision",
+      "required": true
+    },
+    {
+      "path": "architecture-scenario-test.json",
+      "artifact_type": "architecture-scenario-test",
+      "required": true
+    },
+    {
+      "path": "companion-skill-plan.json",
+      "artifact_type": "companion-skill-plan",
+      "required": true
+    },
+    {
+      "path": "implementation-architecture.json",
+      "artifact_type": "implementation-architecture",
+      "required": true
+    },
+    {
+      "path": "architecture-quality-review.json",
+      "artifact_type": "architecture-quality-review",
+      "required": true
+    },
+    {
+      "path": "architecture-package-manifest.json",
+      "artifact_type": "architecture-package-manifest",
+      "required": true
+    }
+  ],
+  "readiness_level": "implementation_ready",
+  "critical_gaps": [],
+  "generated_at": "2026-07-27T12:00:00Z"
+}

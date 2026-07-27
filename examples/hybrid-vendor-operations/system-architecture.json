@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "system-architecture",
+  "architecture_style": "Hybrid workflow-centric architecture with authoritative operational records and typed domain validation.",
+  "context": "Internal vendor operations modernization using Airtable, ClickUp, n8n, and a small full-code policy service.",
+  "components": [
+    {
+      "id": "airtable-records",
+      "name": "Vendor Operations Base",
+      "responsibility": "Own vendor request, profile, status, and decision history.",
+      "modality": "low_code",
+      "owner": "Vendor operations",
+      "owned_data": [
+        "vendor request",
+        "vendor profile",
+        "decision status"
+      ],
+      "deployment_unit": "Airtable base",
+      "dependencies": [
+        "policy-service"
+      ],
+      "quality_responsibilities": [
+        "auditability",
+        "data integrity",
+        "exportability"
+      ]
+    },
+    {
+      "id": "clickup-work",
+      "name": "Vendor Review Workspace",
+      "responsibility": "Own review tasks, assignment, comments, and work progress.",
+      "modality": "saas_configuration",
+      "owner": "Review operations",
+      "owned_data": [
+        "review task",
+        "review assignment",
+        "work comments"
+      ],
+      "deployment_unit": "ClickUp workspace",
+      "dependencies": [],
+      "quality_responsibilities": [
+        "usability",
+        "work visibility"
+      ]
+    },
+    {
+      "id": "n8n-orchestrator",
+      "name": "Vendor Workflow Orchestrator",
+      "responsibility": "Validate events, call policy service, create or update tasks, and reconcile state.",
+      "modality": "workflow_automation",
+      "owner": "Automation engineering",
+      "owned_data": [
+        "workflow execution state",
+        "idempotency record"
+      ],
+      "deployment_unit": "n8n workflow set",
+      "dependencies": [
+        "airtable-records",
+        "clickup-work",
+        "policy-service"
+      ],
+      "quality_responsibilities": [
+        "idempotency",
+        "recoverability",
+        "observability"
+      ]
+    },
+    {
+      "id": "policy-service",
+      "name": "Vendor Policy Service",
+      "responsibility": "Evaluate versioned risk and validation rules.",
+      "modality": "full_code",
+      "owner": "Domain engineering",
+      "owned_data": [
+        "policy versions",
+        "evaluation results"
+      ],
+      "deployment_unit": "managed application service",
+      "dependencies": [],
+      "quality_responsibilities": [
+        "testability",
+        "explainability",
+        "security"
+      ]
+    },
+    {
+      "id": "audit-store",
+      "name": "Integration Audit Store",
+      "responsibility": "Retain cross-system correlation and reconciliation evidence.",
+      "modality": "composable",
+      "owner": "Automation engineering",
+      "owned_data": [
+        "correlation records",
+        "reconciliation checkpoints"
+      ],
+      "deployment_unit": "managed relational database",
+      "dependencies": [],
+      "quality_responsibilities": [
+        "auditability",
+        "recoverability"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-001",
+      "source_component": "airtable-records",
+      "target_component": "n8n-orchestrator",
+      "type": "event",
+      "contract": "Versioned vendor-review-requested webhook payload.",
+      "timeout_policy": "Webhook acknowledgement within 5 seconds.",
+      "retry_policy": "Source retries only on non-2xx with bounded schedule.",
+      "idempotency": "vendor_id plus review_version.",
+      "failure_owner": "Automation engineering"
+    },
+    {
+      "id": "IF-002",
+      "source_component": "n8n-orchestrator",
+      "target_component": "policy-service",
+      "type": "api",
+      "contract": "POST /policy-evaluations with versioned schema.",
+      "timeout_policy": "3-second connect and 10-second request budget.",
+      "retry_policy": "Retry transient failures twice with jitter; no retry on validation errors.",
+      "idempotency": "evaluation_request_id.",
+      "failure_owner": "Domain engineering"
+    },
+    {
+      "id": "IF-003",
+      "source_component": "n8n-orchestrator",
+      "target_component": "clickup-work",
+      "type": "api",
+      "contract": "Create or update review task using external vendor key.",
+      "timeout_policy": "10-second request budget.",
+      "retry_policy": "Bounded exponential backoff; reconcile ambiguous outcomes before retry.",
+      "idempotency": "Search and custom external key before create.",
+      "failure_owner": "Automation engineering"
+    },
+    {
+      "id": "IF-004",
+      "source_component": "n8n-orchestrator",
+      "target_component": "audit-store",
+      "type": "database",
+      "contract": "Append correlation and checkpoint records.",
+      "timeout_policy": "5-second transaction budget.",
+      "retry_policy": "Retry transaction-safe failures with the same correlation ID.",
+      "idempotency": "Unique workflow event ID.",
+      "failure_owner": "Automation engineering"
+    },
+    {
+      "id": "IF-005",
+      "source_component": "n8n-orchestrator",
+      "target_component": "airtable-records",
+      "type": "api",
+      "contract": "Update derived task reference and review outcome only.",
+      "timeout_policy": "10-second request budget.",
+      "retry_policy": "Bounded retry with current-version guard.",
+      "idempotency": "Conditional update by review_version.",
+      "failure_owner": "Vendor operations and Automation engineering"
+    }
+  ],
+  "systems_of_record": [
+    {
+      "concept": "vendor profile and decision",
+      "component_id": "airtable-records",
+      "owner": "Vendor operations"
+    },
+    {
+      "concept": "review work progress",
+      "component_id": "clickup-work",
+      "owner": "Review operations"
+    },
+    {
+      "concept": "policy version and result",
+      "component_id": "policy-service",
+      "owner": "Domain engineering"
+    },
+    {
+      "concept": "cross-system correlation",
+      "component_id": "audit-store",
+      "owner": "Automation engineering"
+    }
+  ],
+  "deployment_topology": "Separate development and production Airtable bases, ClickUp workspace configuration, isolated n8n environments, managed policy service, and managed audit database.",
+  "trust_boundaries": [
+    "Internal user to SaaS platforms",
+    "n8n service identity to Airtable and ClickUp",
+    "n8n to policy service",
+    "Operations administrators to platform configuration"
+  ],
+  "observability_requirements": [
+    "Correlation ID across record, workflow, policy evaluation, task, and audit store",
+    "Workflow failure and queue-age alerts",
+    "Reconciliation dashboard",
+    "Credential and configuration change audit"
+  ],
+  "recovery_design": [
+    "Durable pending state for failed task creation",
+    "Manual replay using correlation ID",
+    "Daily reconciliation of vendor status and task state",
+    "Export and restore procedures for operational records"
+  ]
+}

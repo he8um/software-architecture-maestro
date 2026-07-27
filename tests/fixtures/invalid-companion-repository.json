@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "companion-skill-plan",
+  "companions": [
+    {
+      "skill": "airtable-skills",
+      "repository": "someone/airtable-skills",
+      "archive_path": "dist/skill.zip",
+      "reason": "Airtable is selected for operational records and internal interfaces.",
+      "delegated_scope": [
+        "base schema",
+        "linked records",
+        "views",
+        "interfaces",
+        "forms",
+        "permissions",
+        "automations"
+      ],
+      "requirement": "required_for_tool_specific_readiness",
+      "installation_status": "not_checked",
+      "consent_status": "required",
+      "fallback": "Provide platform-neutral data and interface contracts without claiming a validated Airtable build."
+    }
+  ],
+  "cross_skill_contracts": [
+    "All companions use the same vendor_id and review_version",
+    "Airtable owns decision state",
+    "ClickUp owns work state",
+    "n8n owns execution checkpoints but not business truth"
+  ]
+}

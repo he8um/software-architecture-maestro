@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Architecture Diagnosis",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_type": {
+      "const": "architecture-diagnosis"
+    },
+    "symptoms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "candidate_causes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cause": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "contradicting_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "affected_quality_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "business_impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technical_impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "cause",
+          "evidence_ids",
+          "contradicting_evidence_ids",
+          "affected_quality_attributes",
+          "business_impact",
+          "technical_impact",
+          "confidence"
+        ]
+      }
+    },
+    "investigation_plan": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "recommended_next_decision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "readiness": {
+      "const": "diagnosis_ready"
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "symptoms",
+    "candidate_causes",
+    "investigation_plan",
+    "recommended_next_decision",
+    "readiness"
+  ]
+}

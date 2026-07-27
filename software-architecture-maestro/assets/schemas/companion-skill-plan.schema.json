@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Companion Skill Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_type": {
+      "const": "companion-skill-plan"
+    },
+    "companions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "skill": {
+            "enum": [
+              "airtable-skills",
+              "clickup-skills",
+              "n8n-skills"
+            ]
+          },
+          "repository": {
+            "enum": [
+              "he8um/airtable-skills",
+              "he8um/clickup-skills",
+              "he8um/n8n-skills"
+            ]
+          },
+          "archive_path": {
+            "const": "dist/skill.zip"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "delegated_scope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "requirement": {
+            "enum": [
+              "optional",
+              "recommended",
+              "required_for_tool_specific_readiness"
+            ]
+          },
+          "installation_status": {
+            "enum": [
+              "not_checked",
+              "not_installed",
+              "installed",
+              "manual_install_required",
+              "installation_failed"
+            ]
+          },
+          "consent_status": {
+            "enum": [
+              "required",
+              "granted",
+              "declined",
+              "not_applicable"
+            ]
+          },
+          "fallback": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "skill",
+          "repository",
+          "archive_path",
+          "reason",
+          "delegated_scope",
+          "requirement",
+          "installation_status",
+          "consent_status",
+          "fallback"
+        ]
+      }
+    },
+    "cross_skill_contracts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "companions",
+    "cross_skill_contracts"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "artifacts": {
+    "architecture-intake": "architecture-intake.schema.json",
+    "architecture-diagnosis": "architecture-diagnosis.schema.json",
+    "architecture-routing": "architecture-routing.schema.json",
+    "architecture-drivers": "architecture-drivers.schema.json",
+    "delivery-modality-assessment": "delivery-modality-assessment.schema.json",
+    "system-architecture": "system-architecture.schema.json",
+    "architecture-decision": "architecture-decision.schema.json",
+    "architecture-scenario-test": "architecture-scenario-test.schema.json",
+    "companion-skill-plan": "companion-skill-plan.schema.json",
+    "implementation-architecture": "implementation-architecture.schema.json",
+    "architecture-quality-review": "architecture-quality-review.schema.json",
+    "architecture-package-manifest": "architecture-package-manifest.schema.json"
+  }
+}

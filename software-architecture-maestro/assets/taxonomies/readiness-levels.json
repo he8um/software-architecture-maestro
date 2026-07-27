@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "values": [
+    "not_ready",
+    "diagnosis_ready",
+    "option_ready",
+    "decision_ready",
+    "architecture_approved",
+    "implementation_ready",
+    "migration_ready",
+    "production_ready"
+  ]
+}

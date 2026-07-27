@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Architecture Routing",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_type": {
+      "const": "architecture-routing"
+    },
+    "deliverable_mode": {
+      "enum": [
+        "quick_recommendation",
+        "architecture_diagnosis",
+        "option_comparison",
+        "system_design",
+        "architecture_audit",
+        "migration_plan",
+        "implementation_specification",
+        "full_architecture_package"
+      ]
+    },
+    "workload_archetypes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "lifecycle_stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primary_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supporting_roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "decision_owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role"
+      ]
+    },
+    "required_references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "quality_gates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "deliverable_mode",
+    "workload_archetypes",
+    "lifecycle_stage",
+    "primary_role",
+    "supporting_roles",
+    "decision_owner",
+    "required_references",
+    "required_artifacts",
+    "quality_gates"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "values": [
+    "manual",
+    "saas_configuration",
+    "no_code",
+    "workflow_automation",
+    "rpa",
+    "low_code",
+    "composable",
+    "hybrid",
+    "full_code"
+  ]
+}

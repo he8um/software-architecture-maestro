@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "companions": [
+    {
+      "skill": "airtable-skills",
+      "repository": "he8um/airtable-skills",
+      "archive_path": "dist/skill.zip",
+      "triggers": [
+        "airtable",
+        "base schema",
+        "interfaces",
+        "forms"
+      ]
+    },
+    {
+      "skill": "clickup-skills",
+      "repository": "he8um/clickup-skills",
+      "archive_path": "dist/skill.zip",
+      "triggers": [
+        "clickup",
+        "workspace",
+        "task lifecycle",
+        "work management"
+      ]
+    },
+    {
+      "skill": "n8n-skills",
+      "repository": "he8um/n8n-skills",
+      "archive_path": "dist/skill.zip",
+      "triggers": [
+        "n8n",
+        "workflow automation",
+        "webhook orchestration",
+        "import-ready workflow"
+      ]
+    }
+  ]
+}

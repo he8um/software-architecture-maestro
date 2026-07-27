@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "delivery-modality-assessment",
+  "system_pattern": "hybrid",
+  "critical_risks": [],
+  "capabilities": [
+    {
+      "id": "CAP-001",
+      "capability": "Vendor record management",
+      "strategic_importance": "supporting",
+      "selected_modality": "low_code",
+      "rationale": "Collaborative operational records and interfaces are needed quickly; business rules remain bounded.",
+      "rejected_modalities": [
+        {
+          "modality": "full_code",
+          "reason": "Custom application cost is not justified at current volume."
+        },
+        {
+          "modality": "no_code",
+          "reason": "Governed relationships, permissions, and lifecycle require stronger application structure."
+        }
+      ],
+      "data_owner": "Vendor operations",
+      "technical_owner": "Operations platform team",
+      "lifecycle_state": "transition",
+      "exit_strategy": "Maintain stable IDs, scheduled exports, documented schema, and a migration contract to a future service.",
+      "revisit_triggers": [
+        "Volume exceeds validated platform capacity",
+        "External portal becomes required",
+        "Transaction rules become complex"
+      ]
+    },
+    {
+      "id": "CAP-002",
+      "capability": "Review work execution",
+      "strategic_importance": "commodity",
+      "selected_modality": "saas_configuration",
+      "rationale": "Task lifecycle, ownership, comments, and dashboards are commodity work-management capabilities.",
+      "rejected_modalities": [
+        {
+          "modality": "full_code",
+          "reason": "Custom task management adds no strategic value."
+        },
+        {
+          "modality": "low_code",
+          "reason": "Existing ClickUp capability and adoption are sufficient."
+        }
+      ],
+      "data_owner": "Review operations",
+      "technical_owner": "Work management administrator",
+      "lifecycle_state": "active",
+      "exit_strategy": "Keep vendor identity and decision state outside ClickUp; export task history and maintain API-independent process definitions.",
+      "revisit_triggers": [
+        "Workflow cannot be represented without status sprawl",
+        "Licensing or data access changes materially"
+      ]
+    },
+    {
+      "id": "CAP-003",
+      "capability": "Cross-system orchestration",
+      "strategic_importance": "supporting",
+      "selected_modality": "workflow_automation",
+      "rationale": "Event-driven synchronization, retries, and approvals fit a governed workflow platform.",
+      "rejected_modalities": [
+        {
+          "modality": "full_code",
+          "reason": "Current scale and logic do not justify a dedicated orchestration service."
+        },
+        {
+          "modality": "rpa",
+          "reason": "Both systems expose APIs and webhooks."
+        }
+      ],
+      "data_owner": "Integration platform owner",
+      "technical_owner": "Automation engineering",
+      "lifecycle_state": "active",
+      "exit_strategy": "Keep contracts and idempotency keys platform-neutral; export workflow specifications and isolate complex rules behind APIs.",
+      "revisit_triggers": [
+        "Workflow latency becomes user-critical",
+        "Logic becomes a core differentiator",
+        "Execution volume or reliability exceeds platform fit"
+      ]
+    },
+    {
+      "id": "CAP-004",
+      "capability": "Risk scoring and policy validation",
+      "strategic_importance": "core",
+      "selected_modality": "full_code",
+      "rationale": "Rules require testability, versioning, explainability, and reuse across channels.",
+      "rejected_modalities": [
+        {
+          "modality": "no_code",
+          "reason": "Core policy logic would be difficult to version and test."
+        },
+        {
+          "modality": "workflow_automation",
+          "reason": "Orchestration should call rules, not own them."
+        }
+      ],
+      "data_owner": "Risk operations",
+      "technical_owner": "Domain engineering",
+      "lifecycle_state": "planned",
+      "exit_strategy": "Expose versioned typed APIs and retain rule fixtures independent of runtime.",
+      "revisit_triggers": [
+        "Rules remain static and trivial for twelve months"
+      ]
+    }
+  ]
+}

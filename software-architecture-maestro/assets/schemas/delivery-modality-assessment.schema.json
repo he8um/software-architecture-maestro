@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Delivery Modality Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_type": {
+      "const": "delivery-modality-assessment"
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "strategic_importance": {
+            "enum": [
+              "core",
+              "supporting",
+              "commodity"
+            ]
+          },
+          "selected_modality": {
+            "enum": [
+              "manual",
+              "saas_configuration",
+              "no_code",
+              "workflow_automation",
+              "rpa",
+              "low_code",
+              "composable",
+              "hybrid",
+              "full_code"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rejected_modalities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "modality": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "modality",
+                "reason"
+              ]
+            }
+          },
+          "data_owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technical_owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lifecycle_state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exit_strategy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revisit_triggers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "capability",
+          "strategic_importance",
+          "selected_modality",
+          "rationale",
+          "rejected_modalities",
+          "data_owner",
+          "technical_owner",
+          "lifecycle_state",
+          "exit_strategy",
+          "revisit_triggers"
+        ]
+      }
+    },
+    "system_pattern": {
+      "enum": [
+        "single_modality",
+        "hybrid",
+        "composable"
+      ]
+    },
+    "critical_risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "capabilities",
+    "system_pattern",
+    "critical_risks"
+  ]
+}

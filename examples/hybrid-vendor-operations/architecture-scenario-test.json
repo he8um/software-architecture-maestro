@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture-scenario-test",
+  "scenarios": [
+    {
+      "id": "S-001",
+      "scenario": "ClickUp API outage",
+      "preconditions": [
+        "Approved vendor event accepted",
+        "No existing task"
+      ],
+      "stimulus": "ClickUp API times out for 30 minutes.",
+      "expected_behavior": "Workflow records pending state, retries with bounded backoff, and exposes manual replay.",
+      "data_integrity_expectation": "Vendor decision remains authoritative; no duplicate task is created after recovery.",
+      "observability": [
+        "Failure metric",
+        "Queue age",
+        "Correlation log"
+      ],
+      "recovery": "Automatic retry then operator replay after dependency restoration.",
+      "owner_action": "Automation engineer verifies reconciliation.",
+      "pass_criteria": [
+        "No event loss",
+        "No duplicate task",
+        "Recovery within 60 minutes"
+      ],
+      "result": "not_run",
+      "residual_risk": "Vendor rate-limit behavior must be verified during implementation."
+    },
+    {
+      "id": "S-002",
+      "scenario": "Duplicate webhook delivery",
+      "preconditions": [
+        "Task already created for review version"
+      ],
+      "stimulus": "The same webhook is delivered again.",
+      "expected_behavior": "Workflow returns the existing task reference and records duplicate detection.",
+      "data_integrity_expectation": "One task per vendor review version.",
+      "observability": [
+        "Duplicate counter",
+        "Correlation log"
+      ],
+      "recovery": "No manual recovery required.",
+      "owner_action": "Review only if duplicate rate crosses threshold.",
+      "pass_criteria": [
+        "One task exists",
+        "No status regression"
+      ],
+      "result": "not_run",
+      "residual_risk": "Airtable webhook identity semantics require current verification."
+    },
+    {
+      "id": "S-003",
+      "scenario": "n8n unavailable after policy evaluation",
+      "preconditions": [
+        "Policy result persisted"
+      ],
+      "stimulus": "Orchestrator stops before task creation.",
+      "expected_behavior": "Restart or replay resumes from a durable checkpoint.",
+      "data_integrity_expectation": "Policy result is not recomputed with a different version unless explicitly requested.",
+      "observability": [
+        "Checkpoint age",
+        "Workflow health"
+      ],
+      "recovery": "Replay from audit-store checkpoint.",
+      "owner_action": "Automation engineer initiates replay.",
+      "pass_criteria": [
+        "Original policy version preserved",
+        "Task eventually created once"
+      ],
+      "result": "not_run",
+      "residual_risk": "Checkpoint implementation must be validated."
+    }
+  ],
+  "critical_failures": [],
+  "required_changes": [
+    "Run dependency outage tests before production",
+    "Verify webhook and API rate-limit behavior",
+    "Implement reconciliation dashboard"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture-decision",
+  "decision_id": "ADR-0001",
+  "title": "Use a hybrid Airtable, ClickUp, n8n, and policy-service architecture",
+  "status": "accepted",
+  "context": "The organization needs rapid operational modernization without trapping strategic validation logic inside configurable platforms.",
+  "drivers": [
+    "Fast delivery",
+    "Authoritative vendor status",
+    "Recoverable integration",
+    "Testable policy rules",
+    "Future replacement options"
+  ],
+  "options": [
+    {
+      "name": "hybrid",
+      "description": "Use Airtable for records, ClickUp for work, n8n for orchestration, and a typed service for core policy.",
+      "benefits": [
+        "Fast delivery",
+        "Clear ownership",
+        "Testable core rules",
+        "Incremental exit"
+      ],
+      "costs": [
+        "Cross-system integration",
+        "Platform governance"
+      ],
+      "risks": [
+        "Connector behavior changes",
+        "Operational reconciliation"
+      ],
+      "reversibility": "medium"
+    },
+    {
+      "name": "full_code",
+      "description": "Build one custom operations application and workflow engine.",
+      "benefits": [
+        "Unified runtime",
+        "Maximum control"
+      ],
+      "costs": [
+        "Longer delivery",
+        "Higher engineering and support cost"
+      ],
+      "risks": [
+        "Delayed process learning",
+        "Custom work-management burden"
+      ],
+      "reversibility": "medium"
+    },
+    {
+      "name": "no_code_only",
+      "description": "Keep all records, tasks, rules, and automation in configurable tools.",
+      "benefits": [
+        "Fastest initial build"
+      ],
+      "costs": [
+        "Weak rule testability",
+        "High lock-in"
+      ],
+      "risks": [
+        "Core logic trap",
+        "Difficult recovery and change control"
+      ],
+      "reversibility": "low"
+    }
+  ],
+  "selected_option": "hybrid",
+  "rejected_reasons": [
+    {
+      "option": "full_code",
+      "reason": "Current value and scale do not justify replacing commodity work-management capabilities."
+    },
+    {
+      "option": "no_code_only",
+      "reason": "Strategic risk rules require versioned, testable, reusable implementation."
+    }
+  ],
+  "consequences": [
+    "Operate four bounded components",
+    "Require cross-system reconciliation",
+    "Adopt companion Skills for tool-specific implementation"
+  ],
+  "confidence": "medium",
+  "missing_evidence": [
+    "External vendor portal requirement",
+    "Long-term attachment volume"
+  ],
+  "revisit_triggers": [
+    "External portal approved",
+    "Monthly volume exceeds 1000",
+    "Platform policy or pricing changes materially"
+  ],
+  "decision_owner": "Operations platform owner"
+}

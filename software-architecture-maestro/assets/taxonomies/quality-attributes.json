@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "values": [
+    "availability",
+    "reliability",
+    "performance",
+    "latency",
+    "throughput",
+    "scalability",
+    "elasticity",
+    "security",
+    "privacy",
+    "maintainability",
+    "modifiability",
+    "testability",
+    "deployability",
+    "operability",
+    "observability",
+    "interoperability",
+    "portability",
+    "recoverability",
+    "auditability",
+    "cost_efficiency"
+  ]
+}
